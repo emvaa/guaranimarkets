@@ -1,0 +1,28 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', 'Geist', 'Manrope', sans-serif;
+  --font-heading: 'Manrope', sans-serif;
+
+  --color-background: #0B0F14;
+  --color-card: #11161D;
+  --color-card-hover: #161C24;
+  --color-success: #00C853;
+  --color-success-dim: rgba(0, 200, 83, 0.15);
+  --color-danger: #FF5252;
+  --color-danger-dim: rgba(255, 82, 82, 0.15);
+  --color-foreground: #E6EDF3;
+  --color-muted: #8B949E;
+  --color-border: #30363D;
+  --color-accent: #2F81F7;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}

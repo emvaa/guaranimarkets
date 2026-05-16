@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <title>Guarani Markets | Mercados de Predicción</title>
+    <meta name="description" content="Guarani Markets es la plataforma premium de mercados de predicción del Paraguay. Operá en eventos reales con liquidez inigualable." />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0" />
+    <meta name="theme-color" content="#0B0F14" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    %sveltekit.head%
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js');
+        });
+      }
+    </script>
+  </head>
+  <body data-sveltekit-preload-data="hover" class="bg-background text-foreground antialiased min-h-screen">
+    <div style="display: contents">%sveltekit.body%</div>
+  </body>
+</html>

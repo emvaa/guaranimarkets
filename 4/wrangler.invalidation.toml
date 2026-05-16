@@ -1,0 +1,14 @@
+# wrangler.invalidation.toml — Guarani Markets Invalidation Worker
+
+name = "guarani-markets-purge"
+main = "./invalidation-worker.js"
+compatibility_date = "2024-09-23"
+
+[[routes]]
+pattern = "purge.guaranimarkets.com/*"
+zone_name = "guaranimarkets.com"
+
+[[kv_namespaces]]
+binding  = "CACHE_KV"
+id       = "REEMPLAZAR_CON_EL_MISMO_KV_ID_DEL_WORKER_PRINCIPAL"
+preview_id = "REEMPLAZAR_CON_TU_KV_PREVIEW_ID"

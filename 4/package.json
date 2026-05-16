@@ -1,0 +1,23 @@
+{
+  "name": "guarani-markets-edge",
+  "version": "1.0.0",
+  "description": "Cloudflare Workers edge cache layer for Guarani Markets",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "deploy:staging": "wrangler deploy --env staging",
+    "deploy:purge-worker": "wrangler deploy --config wrangler.invalidation.toml",
+    "kv:create": "wrangler kv:namespace create CACHE_KV",
+    "kv:create-preview": "wrangler kv:namespace create CACHE_KV --preview",
+    "secret:worker-token": "wrangler secret put WORKER_SECRET_TOKEN",
+    "secret:purge-token": "wrangler secret put PURGE_SECRET_TOKEN",
+    "tail": "wrangler tail",
+    "test": "vitest"
+  },
+  "devDependencies": {
+    "wrangler": "^3.78.0",
+    "vitest": "^2.0.0",
+    "@cloudflare/workers-types": "^4.20241022.0"
+  }
+}

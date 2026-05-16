@@ -1,0 +1,28 @@
+# Binary
+bin/
+*.exe
+
+# Database files
+data/
+*.db
+*.db-wal
+*.db-shm
+
+# Environment
+.env
+
+# Backups
+backups/
+
+# Coverage
+coverage.out
+coverage.html
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db

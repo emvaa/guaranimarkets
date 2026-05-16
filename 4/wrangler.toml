@@ -1,0 +1,76 @@
+# ============================================================
+# wrangler.toml — Guarani Markets Edge Cache Worker
+# ============================================================
+
+name = "guarani-markets-edge"
+main = "./worker.js"
+compatibility_date = "2024-09-23"
+compatibility_flags = ["nodejs_compat"]
+
+# ── Worker settings ──────────────────────────────────────────
+[limits]
+cpu_ms = 50          # 50ms CPU time máximo por request
+
+# ── Routes — cuáles rutas manejará este worker ───────────────
+# Formato: <zone>/<pattern>
+# Aplica a: homepage, leaderboard, summaries, trending, featured, assets
+[[routes]]
+pattern = "guaranimarkets.com/*"
+zone_name = "guaranimarkets.com"
+
+[[routes]]
+pattern = "www.guaranimarkets.com/*"
+zone_name = "guaranimarkets.com"
+
+# ── Variables de entorno (valores en .dev.vars para local) ────
+[vars]
+ORIGIN_HOSTNAME      = "origin.guaranimarkets.com"   # Tu backend real
+ENVIRONMENT          = "production"
+DEFAULT_TTL          = "60"
+METRICS_ENABLED      = "true"
+
+# TTL overrides por tipo de ruta (segundos)
+# Estos sobreescriben los valores hardcoded en router.js
+# Útil para ajustar sin redeploy
+TTL_HOMEPAGE         = "3600"
+TTL_LEADERBOARD      = "300"
+TTL_MARKET_SUMMARY   = "120"
+TTL_TRENDING_MARKETS = "300"
+TTL_FEATURED_MARKETS = "900"
+TTL_STATIC_ASSETS    = "86400"
+
+# ── KV Namespaces (opcional pero recomendado) ─────────────────
+# Crear con: wrangler kv:namespace create "CACHE_KV"
+# y reemplazar el id con el devuelto por el comando
+[[kv_namespaces]]
+binding  = "CACHE_KV"
+id       = "REEMPLAZAR_CON_TU_KV_NAMESPACE_ID"
+preview_id = "REEMPLAZAR_CON_TU_KV_PREVIEW_ID"
+
+# ── Secrets (valores reales vía `wrangler secret put`) ────────
+# WORKER_SECRET_TOKEN  — token que el worker envía al origen
+# PURGE_SECRET_TOKEN   — token para la API de invalidación
+
+# ── Cron Triggers para invalidación programada ────────────────
+[triggers]
+crons = [
+  "*/5 * * * *",     # Cada 5 min: leaderboard + trending
+  "*/15 * * * *",    # Cada 15 min: market summaries + featured
+  "0 * * * *",       # Cada hora: homepage
+]
+
+# ── Environments ──────────────────────────────────────────────
+[env.staging]
+name = "guarani-markets-edge-staging"
+vars = { ENVIRONMENT = "staging", ORIGIN_HOSTNAME = "staging-origin.guaranimarkets.com" }
+routes = [{ pattern = "staging.guaranimarkets.com/*", zone_name = "guaranimarkets.com" }]
+
+[env.development]
+name = "guarani-markets-edge-dev"
+vars = { ENVIRONMENT = "development", ORIGIN_HOSTNAME = "localhost:3000", METRICS_ENABLED = "false" }
+
+
+# ============================================================
+# wrangler.toml — Invalidation Worker (worker separado)
+# Deployar con: wrangler deploy --config wrangler.invalidation.toml
+# ============================================================
